@@ -5,9 +5,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="车迹">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-zHoOtyraHTibBiZHUdO8ecij450ygwtebz/ILFnngqs='; form-action 'none'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-8kGXOBNutzmsc7jML19WIzOU+DFpFgXOqyrM5xkiGXU='; form-action 'none'; worker-src 'self'">
 <link rel="apple-touch-icon" href="icon192.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="cheji-build" content="96f192806a"><title>车迹 · 私人车库</title><style>#cj-showroom{padding:12px 0;container-type:inline-size}
+<meta name="cheji-build" content="8b94eb382d"><title>车迹 · 私人车库</title><style>#cj-showroom{padding:12px 0;container-type:inline-size}
 #cj-phone{--ink:#152138;--grey:#63718a;--blue:#1466ee;--ice:#e9f2ff;--bg:#f4f6fa;--r:20px;max-width:412px;margin:auto;border-radius:33px;overflow:hidden;box-shadow:0 8px 28px #19365a15,0 0 0 1px #8094b335;color:var(--ink);background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color-scheme:light;isolation:isolate}
 #cj-phone *{box-sizing:border-box;letter-spacing:0}
 #cj-phone :is(h1,h2,p){margin:0;color:inherit}
@@ -177,6 +177,87 @@ html,body{margin:0;background:#ecf1f8;overscroll-behavior-x:none;-webkit-text-si
 #cj-phone .cj-group{font-size:13px;font-weight:600;color:#48617d;margin:16px 0 4px}
 #cj-phone [data-go^="plan:"] .cut.sub{white-space:normal;overflow-wrap:anywhere;text-align:left}
 #cj-phone [data-go^="plan:"] .tr{max-width:45%}
+#cj-phone:has(.dash){padding-bottom:calc(68px + var(--pad))}
+#cj-phone [hidden]{display:none!important}
+#cj-phone .dash .fr{padding-top:4px}
+#cj-phone .dash .dash-data{margin-left:auto;color:#526784;font-size:12px;gap:5px}
+#cj-phone .dash .hero{padding-top:0}
+#cj-phone .dash .hero .vehicle{font-size:16px;min-height:36px}
+#cj-phone .dash .reading{padding:5px 0 20px}
+#cj-phone .dash .illustration{width:49%;max-width:178px;bottom:5px}
+#cj-phone .dash .illustration .uy23{max-height:119px}
+#cj-phone .dash .actions{padding:9px 16px}
+#cj-phone .dash .actions button{min-height:43px}
+#cj-phone .range-strip,#cj-phone .focus-plan{display:grid;grid-template-columns:minmax(0,1fr) auto 13px;width:100%;font-size:13px;text-align:left}
+#cj-phone .range-strip{background:white;padding:0 19px 6px;min-height:38px;color:#445976}
+#cj-phone .range-strip svg,#cj-phone .focus-plan svg{color:#6180aa;flex:none}
+#cj-phone .focus-plan>.line{display:flex;flex-wrap:nowrap}
+#cj-phone .focus-plan>.line .cut{flex:1}
+#cj-phone .dash .event-key{float:right;margin-top:-1px;font-size:11px;padding-top:3px}
+#cj-phone .dash .cj-probe{clear:both}
+#cj-phone .dash .sheet{padding:10px 13px 4px;gap:10px}
+#cj-phone .dash .panel{padding:8px 15px 11px;border-radius:17px}
+#cj-phone .dash .title,#cj-phone .dash .title button{min-height:31px}
+#cj-phone .dash .due-grid{padding:6px 0;margin:1px 0 0}
+#cj-phone .dash .due-grid span{flex-direction:row;justify-content:center;gap:4px;font-size:12px}
+#cj-phone .dash .due-grid b{font-size:15px}
+#cj-phone .dash .cj-more{min-height:36px}
+#cj-phone .dash .meter{margin:0 0 3px;height:4px}
+#cj-phone .dash .focus-plan{min-height:37px}
+#cj-phone .dash .cj-trend{margin-top:0}
+#cj-phone .dash .metric{font-size:22px}
+#cj-phone .cj-probe{white-space:pre-line;line-height:1.6}
+#cj-phone .cj-point em,#cj-phone .event-key i{display:inline-block;width:7px;height:7px;border-radius:2px;background:#ed8c29}
+#cj-phone .cj-point em{bottom:17px;transform:translate(-50%,-50%) rotate(45deg)}
+#cj-phone .event-key{font-size:12px;color:#805728;padding:6px 0 0}
+#cj-phone .event-key i{transform:rotate(45deg);margin-right:6px}
+#cj-phone .gas-set{display:flex;margin-left:auto;gap:3px;background:#edf2f8;padding:3px;border-radius:12px;max-width:74%;flex-wrap:wrap}
+#cj-phone .gas-set label{position:relative;cursor:pointer}
+#cj-phone .gas-set input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+#cj-phone .gas-set span{display:block;text-align:center;padding:7px 12px;font-size:15px;min-width:50px;color:#647590;border-radius:10px}
+#cj-phone .gas-set input:checked+span{background:#fff;box-shadow:0 1px 5px #33476517;color:var(--blue);font-weight:650}
+#cj-phone .gas-set input:focus-visible+span{outline:2px solid var(--blue)}
+#cj-phone .yrow{display:grid;grid-template-columns:33px minmax(16px,1fr) repeat(3,minmax(42px,auto));align-items:center;gap:8px;font-size:13px;text-align:right;min-height:36px;border-bottom:1px solid #f1f4f8}
+#cj-phone .yrow>:first-child,#cj-phone .yrow>:nth-child(2){text-align:left}
+#cj-phone .yheader{color:#63718a;font-size:12px}
+#cj-phone .yline{height:5px;margin:4px 0;background:#f3f6fa;border-radius:6px}
+#cj-phone .yline i{display:block;height:100%;background:#a8bedb;border-radius:6px}
+#cj-phone .yline.now i{background:var(--blue)}
+#cj-phone #fuel-list small{float:right;font-weight:400}
+#cj-phone .weather{padding:0 0 4px;font-size:12px}
+#cj-phone .weather summary{font-size:13px;color:var(--blue);padding:8px 0}
+#cj-phone .cityline{display:flex;gap:6px}
+#cj-phone .cityline input{flex:1;min-width:0;padding:8px;background:#f3f6fa;font-size:16px;border-radius:10px}
+#cj-phone .cityline button{min-width:58px;background:var(--ice);color:var(--blue);border-radius:10px}
+#cj-phone .weather .box{font-size:14px;min-height:42px;text-align:left}
+#cj-phone .weather .end{gap:4px}
+#cj-phone .weather small{line-height:1.5}
+@media(max-height:780px){
+ #cj-phone .dash .hero .reading{padding:1px 0 12px}
+ #cj-phone .dash .illustration .uy23{max-height:102px}
+ #cj-phone .dash .actions{padding:7px 15px}
+ #cj-phone .dash .sheet{gap:8px;padding:8px 11px 2px}
+ #cj-phone .dash .panel{padding:4px 13px 8px}
+ #cj-phone .dash .fr{padding-top:0}
+}
+@media(max-height:700px){
+ #cj-phone .dash .hero .vehicle{min-height:30px}
+ #cj-phone .dash .hero .reading{padding:0 0 9px}
+ #cj-phone .dash .illustration .uy23{max-height:93px}
+ #cj-phone .dash .hero .reading .odo{font-size:27px}
+ #cj-phone .dash .focus-plan,#cj-phone .dash .cj-more{min-height:32px}
+ #cj-phone .dash .range-strip{min-height:32px}
+ #cj-phone .dash .due-grid{padding:4px 0}
+ #cj-phone .dash .actions button{min-height:40px}
+ #cj-phone .dash .metric{font-size:19px}
+}
+@media(max-width:355px){
+ #cj-phone .dash .due-grid span{font-size:11px;gap:2px}
+ #cj-phone .dash .due-grid b{font-size:13px}
+ #cj-phone .dash .panel{padding-left:10px;padding-right:10px}
+ #cj-phone .dash .hero .vehicle{font-size:14px}
+ #cj-phone .yrow{gap:5px}
+}
 </style></head>
 <body><div id="cj-showroom"><div id="cj-phone"><div style="padding:26px">车迹 · 正在打开车库…<noscript>请启用 JavaScript 后再打开。</noscript></div></div></div><script>const root=document.getElementById('cj-phone')
 const shapes={
@@ -242,30 +323,32 @@ function consumptionPlot(rows,detail=false){
  const bottom=Math.max(0,Math.floor(min/step+1e-7)*step)
  let start=bottom,end=Math.max(start+step*2,Math.ceil(max/step-1e-7)*step)
  if(max-min<.06){start=Math.max(0,Math.round((min+max)*5)/10-.1);end=start+.2}
- const height=detail?108:81
+ const height=detail?108:(window.innerHeight<740?47:63)
  const y=value=>Math.round(25+height*(end-value)/(end-start))
  const pts=values.map((value,i)=>[(i+.5)*100/n,y(value)])
  const wh=height+38
  const axes=[end,...(end-start>2.5*step?[end-step,start+step]:[(start+end)/2]),start]
  const val=x=>x.toFixed(2)
  const labels=axes.map(a=>`<span style="top:${y(a)}px">${val(a)}</span>`).join('')
+ const events=eventMap(v,rows)
+ const describe=d=>esc(d.date+' · '+(d.distance?fmt(d.distance)+' km · '+fmt(d.total)+' L':'手动记录')+(d.temp?' · '+d.temp:'')+(events.has(d.id)?'\n保养 · '+events.get(d.id).join('、'):''))
  const list=rows.map((d,i)=>{
  const x=pts[i][0],yy=pts[i][1]
- const info=esc(d.date+' · '+(d.distance?fmt(d.distance)+' km · '+fmt(d.total)+' L':'手动记录')+(d.temp?' · '+d.temp:''))
- return `<button class="cj-point" type="button" data-info="${info}" data-litres="${val(d.value)}" aria-pressed="${i===n-1}" aria-label="${d.date}，百公里 ${val(d.value)} 升" style="left:${x}%;width:${100/n}%;--top:${yy}px"><strong>${val(d.value)}</strong><i></i><span>${d.date.slice(5).replace('-','/')}</span></button>`
+ const info=describe(d)
+ return `<button class="cj-point" type="button" data-info="${info}" data-litres="${val(d.value)}" aria-pressed="${i===n-1}" aria-label="${d.date}，百公里 ${val(d.value)} 升" style="left:${x}%;width:${100/n}%;--top:${yy}px"><strong>${val(d.value)}</strong><i></i>${events.has(d.id)?'<em aria-label="有保养记录"></em>':''}<span>${d.date.slice(5).replace('-','/')}</span></button>`
  }).join('')
  const line='M'+pts.map(p=>p.join(',')).join(' L')
  const extra=rows.at(-1)
- const subtitle=esc(extra.date+' · '+(extra.distance?fmt(extra.distance)+' km · '+fmt(extra.total)+' L':'手动记录')+(extra.temp?' · '+extra.temp:''))
+ const subtitle=describe(extra)
  const long=values.some(d=>d>=100)
  return `<div class="cj-trend" style="--ywidth:${end>=100?55:32}px">
  <div class="axis" aria-hidden="true">${labels}</div>
- <div class="pan"><div class="draw" style="height:${wh+20}px;min-width:${n*(long?65:detail?47:39)}px">
+ <div class="pan"><div class="draw" style="height:${wh+20}px;min-width:${n*(long?65:detail&&n>7?47:39)}px">
  <svg aria-hidden="true" viewBox="0 0 100 ${wh}" preserveAspectRatio="none" style="height:${wh}px">
  <defs><linearGradient id="tintFuel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#297aff" stop-opacity=".18"/><stop offset="1" stop-color="#297aff" stop-opacity="0"/></linearGradient></defs>
  ${axes.map(a=>`<path d="M0 ${y(a)}H100" stroke="#dfe8f3" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`).join('')}
  ${n>1?`<path d="${line}V${wh}H${pts[0][0]}Z" fill="url(#tintFuel)"/><path d="${line}" fill="none" stroke="#246ff2" stroke-width="2.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}</svg>
- ${list}</div></div></div><div class="cj-probe" aria-live="polite" ${detail?'':'hidden'}>${subtitle}</div>`
+ ${list}</div></div></div>${events.size?'<div class="event-key"><i></i>'+(detail?'含保养的区间，点日期看项目':'保养记录')+'</div>':''}<div class="cj-probe" aria-live="polite" ${detail?'':'hidden'}>${subtitle}</div>`
 }
 root.addEventListener('click',e=>{
  const b=e.target.closest('.cj-point')
@@ -408,7 +491,7 @@ function validBackup(s){
   req(str(a.name,80)&&a.name.trim()&&['uy','bike','car'].includes(a.type)&&num(a.base)&&unique(a.logs)&&unique(a.plans))
   req(!a.photo||str(a.photo,1500000)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a.photo))
   for(const f of ['insurance','inspect','bought'])req(!a[f]||dateOK(a[f]))
-  for(const f of ['plate','vin','engine','model','color','brand','provider','remark','gas','tyre','price','tank','oilSpec','initialKm'])req(a[f]==null||str(a[f])||num(a[f]))
+  for(const f of ['fillTarget','plate','vin','engine','model','color','brand','provider','remark','gas','tyre','price','tank','oilSpec','initialKm'])req(a[f]==null||str(a[f])||num(a[f]))
   for(const p of a.plans)req(str(p.name)&&num(p.km)&&Number.isInteger(p.months)&&p.months>=0&&p.months<=600)
   for(const l of a.logs){
    req(Object.hasOwn(labels,l.kind)&&num(l.cost)&&(dateOK(l.date)||l.kind==='service'&&l.date===''&&num(l.km))&&(l.km==null||num(l.km)))
@@ -420,6 +503,218 @@ function validBackup(s){
   refuelCheck(a)
  }
  return s
+}
+
+const uyType=a=>a.type==='uy'||a.type==='bike'&&/uy\s*125/i.test(a.name)
+const refuelLitres=a=>a.fillTarget==null?(uyType(a)?4.5:0):Number(a.fillTarget)||0
+const tankSize=a=>a.tank==null||a.tank===''?(uyType(a)?6:0):Number(String(a.tank).trim().replace(/\s*(L|升)$/i,''))||0
+function gasChoice(a,l){
+ const last=sorted(a).find(x=>x.kind==='fuel'&&x.gas)?.gas
+ const prev=String(l.gas||last||a.gas||'92').trim()||'92'
+ const normal=prev.match(/^(92|95|98)\s*[号#＃]?\s*(?:汽油)?$/)?.[1]
+ const choices=['92','95','98']
+ if(!normal&&l.gas)choices.push(prev)
+ return '<div class="field"><span>燃油标号</span><div class="gas-set" role="radiogroup" aria-label="燃油标号">'+choices.map(t=>'<label><input type="radio" name="gas" value="'+esc(t)+'" '+((normal||(l.gas?prev:'92'))===t?'checked':'')+'><span>'+esc(t)+'</span></label>').join('')+'</div></div>'
+}
+function estimateRange(a){
+ const target=refuelLitres(a),tank=tankSize(a)
+ const last=sorted(a).find(l=>l.kind==='fuel')
+ const series=pointsFor(a)
+ const full=series.filter(p=>p.kind==='fuel'&&p.distance>0&&p.total>0).slice(-5)
+ const manual=series.filter(p=>p.kind==='avg').slice(-5)
+ const total=k=>full.reduce((s,p)=>s+p[k],0)
+ const rate=full.length?100*total('total')/total('distance'):manual.length?manual.reduce((s,p)=>s+p.value,0)/manual.length:0
+ const name=full.length?'最近 '+full.length+' 个满箱区间':'最近 '+manual.length+' 次手填油耗'
+ const distance=rate>0?Math.round(100*target/rate):0
+ const traveled=last?.full?odometer(a)-last.km:null
+ const active=!!(distance&&target&&last?.full&&(!tank||target<tank))
+ const left=active?Math.max(0,distance-traveled):null
+ const status=!target?'设置常加升数':tank&&target>=tank?'请核对常加升数':last&&!last.full?'未加满，暂不估算':!rate?'等待油耗记录':!last?'待记一次加满':!left?'已到常用加油点':'还可跑约 '+fmt(left)+' km'
+ return {target,tank,rate,name,distance,traveled,active,left,status,last}
+}
+function rangeStrip(a){
+ if(!refuelLitres(a))return ''
+ const r=estimateRange(a)
+ return btn('range','<span class="line">'+ic('fuel',16)+'距常用加油点</span><b class="'+(r.active&&r.left<=25?'warn':'accent')+'">'+esc(r.active&&r.left?'约 '+fmt(r.left)+' km':r.status)+'</b>'+ic('right',14),'range-strip')
+}
+function rangeView(){
+ const r=estimateRange(v)
+ return form('加油里程估算',nameLine()+section(title('距常用加油点')+'<div class="metric">'+esc(r.status)+'</div>'+
+ (r.active?'<div class="meter"><i style="background:var(--blue);width:'+Math.min(100,100*r.traveled/r.distance)+'%"></i></div><div class="end"><small>已跑 '+fmt(r.traveled)+' km</small><small>预计表显 '+fmt(r.last.km+r.distance)+' km</small></div>'+btn('mileage','更新当前里程 '+ic('right',14),'link'):'')+
+ (r.rate&&r.target&&(!r.tank||r.target<r.tank)?note(r.name+' · '+r.rate.toFixed(2)+' L/100 km。按平时补 '+fmt(r.target)+' L，满油出发约 '+fmt(r.distance)+' km 后加油。'):note('记录两次加满，或填过历史油耗再记一次加满，即可估算。'))+
+ note('从最近一次加满开始计算，里程随录入更新。中途补油未加满会暂停估算。实际加油请看油表和油灯，勿以此推算油箱耗尽时间。'))+
+ section(title('本车加油习惯')+num('油箱容量 L','tank',r.tank||v.tank,'选填')+num('常加升数 L','fillTarget',r.target||'','留空关闭')+note('填平时油灯亮起后加到满的升数。在车辆档案也可以设置。')),'保存设置')
+}
+function compactPlans(a){
+ const list=schedules(a),g=reminderGroups(list)
+ const oil=list.find(p=>p.id==='oil')
+ const chosen=g.due[0]||g.near[0]||(oil&&oil.score<3?oil:g.tracked[0]||oil||g.missing[0])
+ let detail=''
+ if(chosen){
+ const p=chosen,cls=['bad','warn','ok','muted'][p.score]
+ const label=p.score===2&&p.due!=null?'剩 '+fmt(p.left)+' km':p.label
+ detail=btn(p.doc?'edit:'+a.id:'plan:'+p.id,'<span class="line cut">'+ic(p.doc?'cal':p.id==='oil'?'drop':'tool',16)+'<b class="cut">'+esc(p.name)+'</b></span><b class="'+cls+'">'+esc(label)+'</b>'+ic('right',13),'focus-plan')
+ if(p.due!=null){
+ const pct=Math.max(0,Math.min(100,100*(1-p.left/(p.initial?1000:p.km))))
+ detail+='<div class="meter"><i style="width:'+pct+'%;background:'+['#d94f39','#e88e31','#18b493'][p.score]+'"></i></div><div class="end sub"><span>'+fmt(p.due)+' km 到期</span><span>'+(p.date?p.date+' 到期':p.initial||p.months?'日期待补':'按里程提醒')+'</span></div>'
+ }
+ }
+ return section(title('保养提醒','reminders','查看全部')+btn('reminders',g.summary,'cj-more')+detail)
+}
+function dashboard(){
+ const km=odometer(v)
+ const keep=state.dirty&&(!state.backed||diff(today,state.backed)>=30)
+ const info=btn('data',ic('book',14)+(keep?'待备份':ready?'已离线就绪':'数据管理'),'dash-data')
+ return '<div class="dash">'+toolbar().replace('<button class="bell"',info+'<button class="bell"')+`<div class="hero">${backdrop}${btn('garage','<span class="cut">'+esc(v.name)+'</span><span class="down">'+ic('down',14)+'</span>','vehicle')}
+ <div class="reading">${btn('mileage','总里程 '+ic('right',11),'sub')}<div class="line"><span class="odo" style="${km>=100000?'font-size:clamp(20px,6.8cqw,31px)':''}">${fmt(km)}</span> km</div></div><div class="illustration">${scooter(v)}</div></div>`+
+ (v.archived?'':actions()+rangeStrip(v))+sheet((v.archived?hint('此车已归档，保养提醒已暂停。')+btn('archive:'+v.id,'恢复使用','bluebtn'):compactPlans(v))+chart())+'</div>'
+}
+function compareMonths(pts){
+ const all=period==='全部',thisYear=period==='本月'?today.slice(0,4):all?pts.at(-1)?.date.slice(0,4)||today.slice(0,4):year
+ const prior=String(+thisYear-1),upTo=thisYear===today.slice(0,4)?Number(today.slice(5,7)):12
+ const months=Array.from({length:upTo},(_,i)=>String(i+1).padStart(2,'0'))
+ const buckets=new Map()
+ for(const p of pts){
+ const m=p.date.slice(5,7),y=p.date.slice(0,4)
+ if(y!==thisYear&&y!==prior)continue
+ if(thisYear===today.slice(0,4)&&m===today.slice(5,7)&&p.date.slice(8)>today.slice(8))continue
+ const k=y+m,b=buckets.get(k)||{sum:0,n:0}
+ b.n++;b.sum+=p.value;buckets.set(k,b)
+ }
+ const stats=(y,m)=>{const b=buckets.get(y+m);return b?{value:b.sum/b.n,n:b.n}:null}
+ const show=period==='本月'?[months.at(-1)]:months.filter(m=>stats(thisYear,m)||stats(prior,m))
+ if(!show.length)return ''
+ const max=Math.max(...show.flatMap(m=>[stats(thisYear,m)?.value||0,stats(prior,m)?.value||0]),.01)
+ const bar=(b,cls)=>'<div class="yline '+cls+'"><i style="width:'+(b?100*b.value/max:0)+'%"></i></div>'
+ const rows=show.slice().reverse().map(m=>{
+ const a=stats(thisYear,m),b=stats(prior,m)
+ const delta=a&&b?Math.round((a.value-b.value)*100)/100:null
+ const label=delta==null?'—':delta===0?'持平':(delta>0?'+':'')+delta.toFixed(2)
+ return `<div class="yrow"><b>${+m}月</b><div>${bar(a,'now')}${bar(b,'then')}</div><span>${a?a.value.toFixed(2):'—'}</span><span>${b?b.value.toFixed(2):'—'}</span><b class="${delta<0?'ok':delta>0?'warn':'muted'}">${label}</b></div>`
+ })
+ return section(title('同期油耗对比')+'<div class="yrow yheader"><span>月份</span><span>均值</span><span class="accent">'+thisYear+'</span><span>'+prior+'</span><span>同比差</span></div>'+rows.slice(0,3).join('')+(rows.length>3?'<details><summary>其余 '+(rows.length-3)+' 个月</summary>'+rows.slice(3).join('')+'</details>':'')+note('按月比较每次油耗的均值，单位 L/100 km。'+(thisYear===today.slice(0,4)?'本月和去年同月均截至 '+Number(today.slice(8))+' 日。':'')+'横线表示记录不足。'))
+}
+function eventMap(a,rows){
+ const hits=new Map(),all=pointsFor(a)
+ const visible=new Set(rows.map(x=>x.id))
+ const fills=sorted(a).filter(l=>l.kind==='fuel'&&l.full).reverse()
+ const services=sorted(a).filter(l=>l.kind==='service')
+ for(const l of services){
+ let p
+ if(l.km!=null&&fills.length>1){
+ const index=fills.findIndex(f=>f.km>=l.km)
+ if(index>0)p=all.find(x=>x.id===fills[index].id)
+ }
+ if(!p&&l.date){
+ const index=all.findIndex(x=>x.date>=l.date)
+ if(index>=0&&(index>0||all[index].date===l.date||fills[0]&&l.date>=fills[0].date)){
+ const candidate=all[index]
+ if(candidate.kind==='avg'||(l.km==null||fills.length<2)&&fills[0]&&l.date>=fills[0].date)p=candidate
+ }
+ }
+ if(!p||!visible.has(p.id))continue
+ const group=hits.get(p.id)||[]
+ group.push((l.date||fmt(l.km)+' km')+' '+itemName(a,l))
+ hits.set(p.id,group)
+ }
+ return hits
+}
+function fuelList(filtered){
+ const items=filtered.slice().reverse().slice(0,count).map(p=>btn(p.kind+':'+p.id,`<div class="end"><b>${p.date}</b><b class="accent">${p.value.toFixed(2)}</b></div><div class="sub">${p.distance?fmt(p.distance)+' km · '+fmt(p.total)+' L':'手动录入'} ${esc(p.temp)}</div>`,'box')).join('')
+ return section('<details id="fuel-list"><summary>油耗明细 <small>共 '+filtered.length+' 条</small></summary>'+(items||note('暂无有效油耗'))+(filtered.length>count?btn('more','显示更多','bluebtn'):'')+'</details>')
+}
+
+const cityKey='cheji-weather-'+location.pathname.replace(/index\.html$/,'')
+let city=null,wxRequest=null,wxTurn=0
+const weatherCache=new Map()
+const cityOK=c=>c&&typeof c.name==='string'&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)&&Math.abs(c.latitude)<=90&&Math.abs(c.longitude)<=180
+try{const c=JSON.parse(localStorage.getItem(cityKey));if(cityOK(c))city=c}catch{}
+function weatherForm(){
+ return `<div class="weather"><div class="end"><small id="weatherText" role="status"></small><button type="button" class="inline" id="wxRetry" hidden>重新查询</button></div>
+ <details id="cityBox"><summary>${city?esc(city.name)+' · 更改城市':'设置固定城市，自动填气温'}</summary>
+ <div class="cityline"><input type="search" id="cityQuery" aria-label="搜索城市" placeholder="城市名或拼音" maxlength="50"><button type="button" id="findCity">搜索</button></div>
+ <div id="cityResults" aria-live="polite"></div><div class="end"><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">天气数据 · Open-Meteo ↗</a><button type="button" class="inline" id="wxOff" ${city?'':'hidden'}>关闭自动填入</button></div>
+ <small>此设备的所有车辆共用。搜索发送城市名，查询发送城市坐标与日期。不会读取 GPS。当天为预报值，历史为估算值，均可修改。</small></details></div>`
+}
+async function getWeatherJSON(url,signal){
+ const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal})
+ if(!r.ok)throw Error('天气服务暂不可用')
+ return r.json()
+}
+function startWeather(){
+ const box=root.querySelector('#cityBox')
+ wxRequest?.abort()
+ wxTurn++
+ if(!box)return
+ const f=box.closest('form'),input=f.elements.temp,day=f.elements.date
+ const text=f.querySelector('#weatherText'),retry=f.querySelector('#wxRetry'),query=f.querySelector('#cityQuery'),results=f.querySelector('#cityResults'),off=f.querySelector('#wxOff')
+ let manual=!!input.value,searchId=0
+ const local=s=>{text.textContent=s}
+ const lookup=async(force=false)=>{
+ const token=++wxTurn
+ wxRequest?.abort()
+ retry.hidden=true
+ if(manual&&!force){local('已保留填写的气温');return}
+ if(!manual)input.value=''
+ local('')
+ if(!city||!dateOK(day.value)||day.value>today)return
+ const c=city,d=day.value,key=[c.latitude,c.longitude,d].join(',')
+ const archive=diff(today,d)>40
+ const params=new URLSearchParams({latitude:String(c.latitude),longitude:String(c.longitude),start_date:d,end_date:d,daily:'temperature_2m_min,temperature_2m_max',timezone:'auto'})
+ const url=(archive?'https://archive-api.open-meteo.com/v1/archive?':'https://api.open-meteo.com/v1/forecast?')+params
+ const req=wxRequest=new AbortController(),timeout=setTimeout(()=>req.abort(),6500)
+ local('正在查 '+c.name+' 的气温…')
+ try{
+ let item=weatherCache.get(key)
+ if(!item||Date.now()-item.time>1800000){
+ const {daily}=await getWeatherJSON(url,req.signal)
+ const lo=daily?.temperature_2m_min?.[0],hi=daily?.temperature_2m_max?.[0]
+ if(daily?.time?.[0]!==d||!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)throw Error()
+ item={time:Date.now(),value:Math.round(lo)+' 至 '+Math.round(hi)+' ℃'}
+ weatherCache.set(key,item)
+ }
+ if(token!==wxTurn||!box.isConnected||day.value!==d||manual)return
+ input.value=item.value
+ local((d===today?'今日预报':'历史估算')+' · Open-Meteo，可修改')
+ }catch{
+ if(token!==wxTurn||!box.isConnected||day.value!==d||manual)return
+ local('暂时查不到，可手填或留空')
+ retry.hidden=false
+ }finally{clearTimeout(timeout)}
+ }
+ input.addEventListener('input',()=>{manual=true;wxTurn++;wxRequest?.abort();local('已手动修改');retry.hidden=true})
+ day.addEventListener('change',()=>lookup())
+ retry.onclick=()=>lookup(true)
+ function choose(c){
+ try{if(c)localStorage.setItem(cityKey,JSON.stringify(c));else localStorage.removeItem(cityKey)}
+ catch{local('城市无法保存，请检查本机存储。');return}
+ city=c;off.hidden=!city;box.querySelector('summary').textContent=city?city.name+' · 更改城市':'设置固定城市，自动填气温'
+ searchId++;results.replaceChildren();query.value='';box.open=false;lookup()
+ }
+ off.onclick=()=>choose(null)
+ const search=async()=>{
+ const id=++searchId,name=query.value.trim()
+ if(name.length<2){results.textContent='至少输入两个字或字母';return}
+ const req=new AbortController(),timeout=setTimeout(()=>req.abort(),7500)
+ results.textContent='正在查找城市…'
+ try{
+ const params=new URLSearchParams({name:name.replace(/市$/,'').length>=2?name.replace(/市$/,''):name,language:'zh',count:'8'})
+ const list=(await getWeatherJSON('https://geocoding-api.open-meteo.com/v1/search?'+params,req.signal)).results||[]
+ if(!box.isConnected||id!==searchId)return
+ results.replaceChildren()
+ for(const c of list.filter(cityOK)){
+ const b=document.createElement('button')
+ b.type='button';b.className='box'
+ b.textContent=[...new Set([c.name,c.admin1,c.country].filter(Boolean))].join(' · ')
+ b.onclick=()=>choose({name:c.name,latitude:c.latitude,longitude:c.longitude})
+ results.append(b)
+ }
+ if(!results.childElementCount)results.textContent='没有找到城市，试试拼音或附近城市'
+ }catch{if(id===searchId)results.textContent='搜索失败，可稍后重试或先手填气温'}finally{clearTimeout(timeout)}
+ }
+ f.querySelector('#findCity').onclick=search
+ query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();search()}})
+ lookup()
 }
 
 const sheet=html=>'<div class="sheet">'+html+'</div>'
@@ -443,25 +738,7 @@ function dueRow(p){
  const cls=p.score===0?'bad':p.score===1?'warn':p.score===2?'ok':'muted'
  return `<button type="button" class="row" data-go="${p.doc?'edit:'+v.id:'plan:'+p.id}"><span class="sym ${p.score<2?'amber':p.id==='oil'?'mint':''}">${ic(p.doc?'cal':p.id==='oil'?'drop':'tool')}</span><span class="grow"><b>${esc(p.name)}</b><span class="cut sub">${esc(p.detail+(!p.doc&&p.score<3?((p.km&&p.due==null)?' · 里程待补':(p.months||p.initial)&&!p.date?' · 日期待补':''):''))}</span></span><span class="tr"><b class="${cls}">${esc(p.label)}</b></span>${ic('right',13)}</button>`
 }
-function overview(){
- const list=schedules(v),p=list.find(p=>p.id==='oil'),urgent=list.filter(p=>p.score<2&&p!==list.find(x=>x.id==='oil')&&!v.archived)
- const g=reminderGroups(list)
- let body=title('保养提醒','reminders','查看全部')+'<button type="button" class="cj-more" data-go="reminders">'+g.summary+'</button>'
- if(p&&p.due!=null){
- const pct=Math.min(100,Math.max(0,100*(1-p.left/(p.initial?1000:p.km))))
- body+=`<button class="row" data-go="plan:oil"><span class="sym ${p.score<2?'amber':'mint'}">${ic('drop',22)}</span><div class="grow"><div class="end"><b>${p.initial?'机油首保':esc(p.name)}</b><b class="${p.score===0?'bad':p.score===1?'warn':'ok'}">${p.left<0?'超出 ':p.left===0?'里程到期':'还剩 '}${p.left===0?'':fmt(Math.abs(p.left))+' km'}</b></div><div class="meter"><i style="width:${pct}%;background:${p.score<2?'#e88e31':'#18b493'}"></i></div><div class="end sub"><span>${p.initial?'首保':fmt(p.log.km)+' km 更换'}</span><span>${fmt(p.due)} km 到期</span></div>${p.months||p.initial?'<div class="sub '+(p.days<=state.warnDays?'bad':'')+'">'+(p.date?'时间到期日 '+p.date+(p.days<=0?' · 已到期':''):'日期待补，当前只按里程提醒')+'</div>':''}</div></button>`
- }else if(p)body+=dueRow(p)
- body+=urgent.slice(0,2).map(dueRow).join('')
- if(urgent.length>2)body+=bar('reminders','另有 '+(urgent.length-2)+' 项需要关注')
- return section(body)
-}
-function home(){
- const km=odometer(v)
- return toolbar()+`<div class="hero">${backdrop}${btn('garage','<span class="cut">'+esc(v.name)+'</span><span class="down">'+ic('down',14)+'</span>','vehicle')}
- <div class="reading">${btn('mileage','总里程 '+ic('right',11),'sub')}<div class="line"><span class="odo" style="${km>=100000?'font-size:clamp(20px,6.8cqw,31px)':''}">${fmt(km)}</span> km</div></div><div class="illustration">${scooter(v)}</div></div>`+
- (v.archived?'':actions())+sheet((v.archived?hint('此车已归档，保养提醒已暂停。')+btn('archive:'+v.id,'恢复使用','bluebtn'):overview())+chart(false)+
- (state.dirty&&(!state.backed||diff(today,state.backed)>=30)?btn('data',ic('book',17)+(state.backed?'有更新未备份，距上次已过 30 天':'记得导出第一份车库备份'),'soft'):'')+status())
-}
+function home(){return dashboard()}
 function garage(){
  return head('我的车库')+sheet(state.vehicles.slice().sort((a,b)=>Number(a.archived)-Number(b.archived)).map(a=>section(`<button class="row" data-go="pick:${a.id}"><span class="thumb">${pic(a)}</span><span class="grow"><b class="cut">${esc(a.name)}</b><span class="sub">${a.type==='car'?'汽车':'摩托车'} · ${fmt(odometer(a))} km</span></span>${a.id===v.id?'<span class="line accent">'+ic('check',15)+'当前</span>':ic('right',16)}</button><div class="row" style="padding:0;min-height:42px"><small>${a.archived?'已归档':schedules(a).filter(p=>p.score<2).length+' 项临近或已到期'}</small>${bar('edit:'+a.id,'车辆档案')}</div>`)).join('')+btn('new:bike',ic('plus')+'添加车辆','save')+btn('data','备份、导出与提醒设置 '+ic('right',14),'soft')+note('下次打开会自动进入最近选用的车辆。归档车辆保留历史记录。'))
 }
@@ -471,8 +748,9 @@ function profile(){
  return form(fresh?'添加车辆':'车辆档案',section((fresh?select('车辆类型','type',[['uy','铃木 UY125 · 手册模板'],['bike','其他摩托车'],['car','汽车']],a.type):title(a.type==='uy'?'UY125 · 手册模板':a.type==='car'?'汽车':'摩托车'))+
  field('车辆名称','name',a.name,'品牌、车型或昵称','text','required')+num('总里程 km','base',fresh?'':odometer(a),'当前仪表读数','required')+field('车牌号','plate',a.plate,'选填')+date('购车日期','bought',a.bought)+num('购车价格 ¥','price',a.price,'选填')+num('购入里程 km','initialKm',a.initialKm,'选填')+
  '<div id="first" '+(a.type==='uy'?'':'hidden')+'>'+fieldCheck('新车尚未首保','first',a.first)+'</div>')+
+ section(title('加油习惯')+num('油箱容量 L','tank',tankSize(a)||a.tank,'选填')+num('常加升数 L','fillTarget',refuelLitres(a)||'','留空关闭估算')+note('填油灯亮起后通常加到满的升数，用于估算下次加油里程。'))+
  section(title('保险与年检')+field('保险公司','provider',a.provider,'选填')+date('保险到期','insurance',a.insurance)+date('下次年检','inspect',a.inspect))+
- section(`<details><summary>车辆照片与详细参数</summary><div id="preview">${photo?'<img class="photo" alt="车辆" src="'+esc(photo)+'">':''}</div><label class="field"><span>车库照片</span><input type="file" id="photo" accept="image/*"></label>${btn('removephoto','移除照片','inline')}${[['brand','品牌型号'],['color','颜色'],['model','排量'],['gas','燃油标号'],['tank','油箱容积 L'],['tyre','标准胎压'],['oilSpec','机油规格'],['vin','车架号'],['engine','发动机号'],['remark','备注']].map(([k,t])=>field(t,k,a[k],'选填')).join('')}</details>`)+
+ section(`<details><summary>车辆照片与详细参数</summary><div id="preview">${photo?'<img class="photo" alt="车辆" src="'+esc(photo)+'">':''}</div><label class="field"><span>车库照片</span><input type="file" id="photo" accept="image/*"></label>${btn('removephoto','移除照片','inline')}${[['brand','品牌型号'],['color','颜色'],['model','排量'],['gas','燃油标号'],['tyre','标准胎压'],['oilSpec','机油规格'],['vin','车架号'],['engine','发动机号'],['remark','备注']].map(([k,t])=>field(t,k,a[k],'选填')).join('')}</details>`)+
  (!fresh&&a.bought?note('购入至今 '+Math.max(0,diff(today,a.bought))+' 天'+(a.initialKm!==''&&a.initialKm!=null?' · 累计行驶 '+fmt(odometer(a)-a.initialKm)+' km':'')):'')+
  (fresh?note('其他车型请按随车手册设置周期。可在「保养提醒」中补录上次保养。'):btn('archive:'+a.id,a.archived?'恢复使用':'归档这辆车','soft')),'保存档案')
 }
@@ -495,8 +773,8 @@ function logForm(){
  const before=sorted(v).find(l=>l.items?.includes('oil'))||{}
  const base=section(date('日期','date',old?l.date:today,service?'':'required')+(avg?'':num('总里程 km','km',old?l.km:(page==='expense'?'':odometer(v)),fuel?'仪表读数':'可留空',fuel?'required':''))+
  (avg?num('油耗 L/100 km','value',l.value,'历史油耗','required'):num('金额 ¥','cost',l.cost||'',fuel?'实际支付':'选填',fuel?'required':''))+
- (fuel?num('加油量 L','litres',l.litres,'小票升数','required')+fieldCheck('本次加满','full',l.full??true)+'<div class="note" id="price" aria-live="polite"></div>'+field('燃油标号','gas',l.gas??v.gas,'如 92#'):'')+
- (avg||fuel?field('气温','temp',l.temp,'选填，如 −8 至 4℃'):'')+
+ (fuel?num('加油量 L','litres',l.litres,'小票升数','required')+fieldCheck('本次加满','full',l.full??true)+'<div class="note" id="price" aria-live="polite"></div>'+gasChoice(v,l):'')+
+ (avg||fuel?field('气温','temp',l.temp,'选填，如 −8 至 4℃')+weatherForm():'')+
  (page==='expense'?select('支出类型','type',['保险','维修','停车','改装','通行','洗车','年检','其他'].map(s=>[s,s]),l.type):''))
  return form((old?'编辑':'记')+labels[page],nameLine()+base+(service?note('日期或里程可只填一项。补录时请替换默认值，未知的留空。')+section(title('保养项目 · 可多选')+'<div class="chips">'+v.plans.map(p=>`<label><input type="checkbox" name="items" value="${p.id}" ${picked.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')+'</div><div id="oilfields" '+(picked.includes('oil')?'':'hidden')+'>'+num('机油量 mL','volume',l.volume,v.type==='uy'?'填写实际用量':'选填')+field('品牌及黏度','grade',old?l.grade:(before.grade||v.oilSpec),'选填')+'</div>'+btn('plan:new','添加自定义项目','link')):'')+
  (fuel?note('首次加满建立起点，未加满的升数计入下一次加满。补录请同时改日期和总里程。'):avg?note('仅有百公里油耗时使用，计入趋势，不重复计算加油量和开支。'):'')+section(field('备注','memo',l.memo,'选填'))+(old?btn('delete:'+l.id,'删除本条记录','bad'):''))
@@ -520,14 +798,13 @@ function stats(){
  const sum=k=>total(logs.filter(l=>l.kind===k),'cost')
  const complete=filtered.filter(p=>p.kind==='fuel'&&p.distance>0&&Number.isFinite(p.total))
  const dist=total(complete,'distance')
- const prev=String(+year-1)+(period==='本月'?month.slice(4):'')
  const dated=logs.filter(l=>l.date&&l.km!=null).map(l=>l.km)
  const traveled=dated.length>1?Math.max(...dated)-Math.min(...dated):0
- const h=pts.filter(p=>p.date.startsWith(prev)),years=[...new Set([today.slice(0,4),...all.map(l=>l.date.slice(0,4)).filter(Boolean)])].sort().reverse()
+ const years=[...new Set([today.slice(0,4),...all.map(l=>l.date.slice(0,4)).filter(Boolean)])].sort().reverse()
  return head('统计')+sheet(vehicle()+options('period',['全部','本月','年度'],period)+(period==='年度'?section(select('统计年份','year',years.map(y=>[y,y]),year)):'')+
  section(title('用车开支')+'<div class="metric">'+cash(total(logs,'cost'))+'</div><div class="stats">'+tile('加油',cash(sum('fuel')))+tile('保养',cash(sum('service')))+tile('其他',cash(sum('expense')))+tile('加油量 L',fmt(total(logs.filter(l=>l.kind==='fuel'),'litres')))+tile('记录跨度 km',traveled?fmt(traveled):'—')+amountLine(logs,traveled)+note('每公里油费按所选时段的加油金额与有日期记录的里程差估算。保养和其他费用只计入总支出，不含购车价。'))+
- section(title('油耗 · L/100 km')+'<div class="stats">'+tile('记录均值',mean(filtered))+tile('满箱综合',dist?(100*total(complete,'total')/dist).toFixed(2):'—')+tile('有效记录',filtered.length)+tile('最低',filtered.length?Math.min(...filtered.map(p=>p.value)).toFixed(2):'—')+tile('最高',filtered.length?Math.max(...filtered.map(p=>p.value)).toFixed(2):'—')+(period!=='全部'?tile(prev+' 均值',mean(h)):'')+'</div>'+note('记录均值含手填油耗。满箱综合按完整加满区间的总升数和总里程计算，按结束日归属。'))+
- trendDetail(filtered)+section(title('油耗明细')+(filtered.slice().reverse().slice(0,count).map(p=>btn(p.kind+':'+p.id,`<div class="end"><b>${p.date}</b><b class="accent">${p.value.toFixed(2)}</b></div><div class="sub">${p.distance?fmt(p.distance)+' km · '+fmt(p.total)+' L':'手动录入'} ${esc(p.temp)}</div>`,'box')).join('')||note('暂无有效油耗'))+(filtered.length>count?btn('more','显示更多','bluebtn'):'')))
+ section(title('油耗 · L/100 km')+'<div class="stats">'+tile('记录均值',mean(filtered))+tile('满箱综合',dist?(100*total(complete,'total')/dist).toFixed(2):'—')+tile('有效记录',filtered.length)+tile('最低',filtered.length?Math.min(...filtered.map(p=>p.value)).toFixed(2):'—')+tile('最高',filtered.length?Math.max(...filtered.map(p=>p.value)).toFixed(2):'—')+'</div>'+note('记录均值含手填油耗。满箱综合按完整加满区间的总升数和总里程计算，按结束日归属。'))+
+ trendDetail(filtered)+compareMonths(pts)+section(title('加油里程估算')+btn('range',esc(estimateRange(v).status)+' '+ic('right',13),'link'))+fuelList(filtered))
 }
 
 function bulk(){
@@ -590,7 +867,7 @@ function dataView(){
  (state.undo?btn('undo','恢复上一次导入前的车库','soft'):'')+
  '<form>'+section(title('提前提醒')+num('提前 km','warnKm',state.warnKm,'','required')+num('提前天数','warnDays',state.warnDays,'','required')+'<div role="alert" class="err"></div><button type="submit" class="bluebtn">保存提醒设置</button>')+'</form>'+
  section(title('系统日历')+'<div class="pad copy">首页按最新里程和日期提醒。可导出所有在用车辆有明确日期的保养、保险及年检日程。里程提醒仅在应用内显示。</div>'+btn('calendar','导出日历文件 · ICS','bluebtn')+'<p class="sub pad">导入系统日历后请确认提醒已开启。日历为一次性快照，计划变化后需同步修改，重复导入可能产生重复日程。</p>')+
- section(title('车迹 · 1.1.1')+'<p class="copy pad">网页与桌面图标可能使用不同的存储空间。请固定使用桌面图标。清除站点数据、卸载或更换设备前请备份。浏览器下载的文件可能在「文件」App 的下载项目内。</p>'+btn('update',reg?.waiting?'安装可用更新':'检查更新','bluebtn')))
+ section(title('车迹 · 1.2')+'<p class="copy pad">网页与桌面图标可能使用不同的存储空间。请固定使用桌面图标。清除站点数据、卸载或更换设备前请备份。浏览器下载的文件可能在「文件」App 的下载项目内。</p>'+btn('update',reg?.waiting?'安装可用更新':'检查更新','bluebtn')))
 }
 function saveFile(name,content,mime){
  const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a')
@@ -652,7 +929,7 @@ function excel(){
  saveFile('车迹明细-'+today+'.xlsx',zip(files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 }
 
-const routes={bulk,home,records,stats,garage,reminders,edit:profile,new:profile,plan:editPlan,data:dataView,
+const routes={range:rangeView,bulk,home,records,stats,garage,reminders,edit:profile,new:profile,plan:editPlan,data:dataView,
  mileage:()=>form('更新里程',nameLine()+section(num('总里程 km','km',odometer(v),'','required'))+note('里程取手动读数与所有记录中的最大值。若记录有误，请先在记录页修正。')),
  fuel:logForm,avg:logForm,expense:logForm,service:logForm}
 function render(){
@@ -662,6 +939,7 @@ function render(){
  const html=!v&&page==='home'?welcome():routes[page]()
  root.innerHTML=(reg?.waiting&&main?btn('update','有新版本，点此更新','bluebtn'):'')+html+(main&&v?nav():'')
  updateFields()
+ startWeather()
  root.querySelectorAll('.cj-trend .pan').forEach(el=>el.scrollLeft=el.scrollWidth)
 }
 function go(k,arg='',reset=false){
@@ -708,6 +986,15 @@ async function submit(f){
  if(page==='mileage'){
  if(km<v.logs.reduce((m,l)=>Math.max(m,l.km||0),0))throw Error('不能低于已有记录的最高里程')
  await change(s=>current(s).base=km);go('home');message('里程已更新');return
+ }
+ if(['new','edit','range'].includes(page)){
+ if(x.tank!==''&&!(+x.tank>0))throw Error('请填写有效的油箱容量')
+ if(x.fillTarget!==''&&!(+x.fillTarget>0))throw Error('常加升数请填正数或留空关闭')
+ if(+x.tank&&+x.fillTarget>=+x.tank)throw Error('常加升数应小于油箱容量，请留出余量')
+ }
+ if(page==='range'){
+ await change(s=>Object.assign(current(s),{tank:x.tank,fillTarget:x.fillTarget}))
+ back();message('加油习惯已保存');return
  }
  if(page==='new'||page==='edit'){
  const fresh=page==='new'
@@ -768,7 +1055,7 @@ async function handle(key){
  if(k==='pick'){await change(s=>s.active=arg,false);go('home');return}
  if(k==='filter'){category=arg;count=30;render();return}
  if(k==='period'){period=arg;if(period==='本月')year=today.slice(0,4);count=30;render();return}
- if(k==='more'){count+=30;render();return}
+ if(k==='more'){const y=scrollY;count+=30;render();const list=root.querySelector('#fuel-list');if(list)list.open=true;window.scrollTo(0,y);return}
  if(k==='archive'){
  const a=state.vehicles.find(t=>t.id===arg)
  if(!a.archived&&!confirm('归档「'+a.name+'」并暂停提醒？记录会保留，之后可以恢复。'))return
@@ -841,6 +1128,8 @@ root.addEventListener('change',e=>task(async()=>{
  if(el.name==='year'){year=el.value;render();return}
  if(el.name==='type'&&page==='new'){
  const inp=el.form.elements.name
+ const {tank,fillTarget}=el.form.elements
+ if(el.value==='uy'){if(!tank.value&&!fillTarget.value){tank.value=6;fillTarget.value=4.5}}else if(tank.value==='6'&&fillTarget.value==='4.5'){tank.value='';fillTarget.value=''}
  if(!inp.value||inp.value==='济南铃木 UY125')inp.value=el.value==='uy'?'济南铃木 UY125':''
  updateFields()
  }
