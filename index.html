@@ -5,9 +5,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="车迹">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-/H/5uflndhukSYJfS+CB5S1Pi/gVJnqHhPqoKLzFISw='; form-action 'none'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-zHoOtyraHTibBiZHUdO8ecij450ygwtebz/ILFnngqs='; form-action 'none'; worker-src 'self'">
 <link rel="apple-touch-icon" href="icon192.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="cheji-build" content="ba14078c1f"><title>车迹 · 私人车库</title><style>#cj-showroom{padding:12px 0;container-type:inline-size}
+<meta name="cheji-build" content="96f192806a"><title>车迹 · 私人车库</title><style>#cj-showroom{padding:12px 0;container-type:inline-size}
 #cj-phone{--ink:#152138;--grey:#63718a;--blue:#1466ee;--ice:#e9f2ff;--bg:#f4f6fa;--r:20px;max-width:412px;margin:auto;border-radius:33px;overflow:hidden;box-shadow:0 8px 28px #19365a15,0 0 0 1px #8094b335;color:var(--ink);background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color-scheme:light;isolation:isolate}
 #cj-phone *{box-sizing:border-box;letter-spacing:0}
 #cj-phone :is(h1,h2,p){margin:0;color:inherit}
@@ -518,14 +518,15 @@ function stats(){
  const mean=a=>a.length?(total(a,'value')/a.length).toFixed(2):'—'
  const tile=(t,n)=>'<div class="tile">'+sm(t)+'<b>'+esc(n)+'</b></div>'
  const sum=k=>total(logs.filter(l=>l.kind===k),'cost')
- const dist=total(filtered,'distance'),yr=period==='本月'?month:year
+ const complete=filtered.filter(p=>p.kind==='fuel'&&p.distance>0&&Number.isFinite(p.total))
+ const dist=total(complete,'distance')
  const prev=String(+year-1)+(period==='本月'?month.slice(4):'')
  const dated=logs.filter(l=>l.date&&l.km!=null).map(l=>l.km)
  const traveled=dated.length>1?Math.max(...dated)-Math.min(...dated):0
  const h=pts.filter(p=>p.date.startsWith(prev)),years=[...new Set([today.slice(0,4),...all.map(l=>l.date.slice(0,4)).filter(Boolean)])].sort().reverse()
  return head('统计')+sheet(vehicle()+options('period',['全部','本月','年度'],period)+(period==='年度'?section(select('统计年份','year',years.map(y=>[y,y]),year)):'')+
  section(title('用车开支')+'<div class="metric">'+cash(total(logs,'cost'))+'</div><div class="stats">'+tile('加油',cash(sum('fuel')))+tile('保养',cash(sum('service')))+tile('其他',cash(sum('expense')))+tile('加油量 L',fmt(total(logs.filter(l=>l.kind==='fuel'),'litres')))+tile('记录跨度 km',traveled?fmt(traveled):'—')+amountLine(logs,traveled)+note('每公里油费按所选时段的加油金额与有日期记录的里程差估算。保养和其他费用只计入总支出，不含购车价。'))+
- section(title('油耗 · L/100 km')+'<div class="stats">'+tile('记录均值',mean(filtered))+tile('满箱综合',dist?(100*total(filtered,'total')/dist).toFixed(2):'—')+tile('有效记录',filtered.length)+tile('最低',filtered.length?Math.min(...filtered.map(p=>p.value)).toFixed(2):'—')+tile('最高',filtered.length?Math.max(...filtered.map(p=>p.value)).toFixed(2):'—')+(period!=='全部'?tile(prev+' 均值',mean(h)):'')+'</div>'+note('记录均值含手填油耗。满箱综合按完整加满区间的总升数和总里程计算，按结束日归属。'))+
+ section(title('油耗 · L/100 km')+'<div class="stats">'+tile('记录均值',mean(filtered))+tile('满箱综合',dist?(100*total(complete,'total')/dist).toFixed(2):'—')+tile('有效记录',filtered.length)+tile('最低',filtered.length?Math.min(...filtered.map(p=>p.value)).toFixed(2):'—')+tile('最高',filtered.length?Math.max(...filtered.map(p=>p.value)).toFixed(2):'—')+(period!=='全部'?tile(prev+' 均值',mean(h)):'')+'</div>'+note('记录均值含手填油耗。满箱综合按完整加满区间的总升数和总里程计算，按结束日归属。'))+
  trendDetail(filtered)+section(title('油耗明细')+(filtered.slice().reverse().slice(0,count).map(p=>btn(p.kind+':'+p.id,`<div class="end"><b>${p.date}</b><b class="accent">${p.value.toFixed(2)}</b></div><div class="sub">${p.distance?fmt(p.distance)+' km · '+fmt(p.total)+' L':'手动录入'} ${esc(p.temp)}</div>`,'box')).join('')||note('暂无有效油耗'))+(filtered.length>count?btn('more','显示更多','bluebtn'):'')))
 }
 
@@ -589,7 +590,7 @@ function dataView(){
  (state.undo?btn('undo','恢复上一次导入前的车库','soft'):'')+
  '<form>'+section(title('提前提醒')+num('提前 km','warnKm',state.warnKm,'','required')+num('提前天数','warnDays',state.warnDays,'','required')+'<div role="alert" class="err"></div><button type="submit" class="bluebtn">保存提醒设置</button>')+'</form>'+
  section(title('系统日历')+'<div class="pad copy">首页按最新里程和日期提醒。可导出所有在用车辆有明确日期的保养、保险及年检日程。里程提醒仅在应用内显示。</div>'+btn('calendar','导出日历文件 · ICS','bluebtn')+'<p class="sub pad">导入系统日历后请确认提醒已开启。日历为一次性快照，计划变化后需同步修改，重复导入可能产生重复日程。</p>')+
- section(title('车迹 · 1.1')+'<p class="copy pad">网页与桌面图标可能使用不同的存储空间。请固定使用桌面图标。清除站点数据、卸载或更换设备前请备份。浏览器下载的文件可能在「文件」App 的下载项目内。</p>'+btn('update',reg?.waiting?'安装可用更新':'检查更新','bluebtn')))
+ section(title('车迹 · 1.1.1')+'<p class="copy pad">网页与桌面图标可能使用不同的存储空间。请固定使用桌面图标。清除站点数据、卸载或更换设备前请备份。浏览器下载的文件可能在「文件」App 的下载项目内。</p>'+btn('update',reg?.waiting?'安装可用更新':'检查更新','bluebtn')))
 }
 function saveFile(name,content,mime){
  const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a')

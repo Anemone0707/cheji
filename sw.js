@@ -1,4 +1,4 @@
-const prefix='cheji-'+new URL(self.registration.scope).pathname+'-',version=prefix+'ba14078c1f'
+const prefix='cheji-'+new URL(self.registration.scope).pathname+'-',version=prefix+'96f192806a'
 const files=['./','./index.html','./icon192.png','./icon512.png','./manifest.webmanifest']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
